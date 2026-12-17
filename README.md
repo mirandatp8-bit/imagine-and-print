@@ -4,18 +4,6 @@
 
 El proyecto está construido solo con **HTML5, CSS3 y JavaScript** (sin frameworks), con un único archivo de estilos (`css/main.css`) y un único archivo de JavaScript (`js/main.js`). Three.js se carga desde CDN.
 
-## Capturas de pantalla
-
-> ⚠️ **Pendiente de añadir por tu parte:** haz capturas de cada página y colócalas en la carpeta `capturas/` con los nombres indicados. Los huecos de abajo ya tienen el texto alternativo preparado.
-
-![Página de inicio](capturas/inicio.png)
-
-![Página de la tienda con filtros](capturas/tienda.png)
-
-![Simulador 3D con el panel de opciones](capturas/simulador.png)
-
-![Página de contacto](capturas/contacto.png)
-
 ## Funcionalidades
 
 - **Simulador 3D** con Three.js: la pieza se gira 360° arrastrando, tiene zoom con la rueda, auto-rotación desactivable, modo malla (wireframe) y reinicio de vista.
@@ -160,6 +148,6 @@ La web se ha construido y revisado con **OpenCode**, trabajando por fases con ag
 
 ## Autoría
 
-**Autoría:** [Tu nombre y apellidos] — 2026 · Proyecto PEC06 (impresión 3D).
+**Autoría:** Miranda Torres Parente — 2026 · Proyecto PEC06 (impresión 3D).
 
 > IMAGINE&PRINT es una tienda ficticia creada con fines educativos: el carrito y el formulario son demostrativos y no procesan pedidos reales.
