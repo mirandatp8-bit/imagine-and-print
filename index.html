@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IMAGINE&amp;PRINT: figuras y objetos únicos con impresión 3D. Crea tu pieza en el simulador 3D o explora la tienda.">
+  <title>IMAGINE&amp;PRINT — Dale forma a lo imposible</title>
+
+  <!-- Fuentes de Google: Manrope, Fraunces (cursiva) y JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500&amp;family=JetBrains+Mono:wght@400;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Único CSS del proyecto -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- ========== CABECERA COMÚN ========== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+
+      <!-- Menú central (se convierte en hamburguesa en móvil) -->
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a class="is-active" href="index.html" aria-current="page">Inicio</a>
+        <a href="simulador.html">Simulador 3D</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="como-se-hace.html">Cómo se hace</a>
+        <!-- Solo visible en móvil/tableta (en escritorio el "Contacto" es el botón de la derecha) -->
+        <a class="nav-mobile-only" href="contacto.html">Contacto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+      </button>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-trigger" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="header-contact" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CARRITO LATERAL COMÚN ========== -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+      <div class="cart-header">
+        <div>
+          <p class="cart-eyebrow">TU SELECCIÓN</p>
+          <h2 class="cart-title">Carrito (<span id="cart-title-count">0</span>)</h2>
+        </div>
+        <button class="cart-close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-body">
+        <!-- Estado vacío -->
+        <div class="cart-empty" id="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <strong>Aún no hay nada aquí.</strong>
+          <p>Explora la tienda o crea tu propia figura.</p>
+        </div>
+        <!-- Lista de productos (la rellena el JS) -->
+        <div class="cart-items" id="cart-items"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total estimado</span>
+          <span class="cart-total-value" id="cart-total">0,00 €</span>
+        </div>
+        <button class="cart-checkout" id="cart-checkout" disabled>
+          Finalizar pedido <span aria-hidden="true">→</span>
+        </button>
+        <p class="cart-shipping-note">Envío calculado al finalizar</p>
+      </div>
+    </aside>
+  </div>
+
+  <main class="main-content">
+    <!-- ========== 2.1 HERO ========== -->
+    <section class="home-hero">
+      <!-- Fondo del hero: images/hero-impresora-3d.jpg (definido en css/main.css, .home-hero-media) -->
+      <div class="home-hero-media" role="img" aria-label="Impresora 3D iluminada con luces moradas y turquesa"></div>
+      <div class="home-hero-shade"></div>
+
+      <div class="container home-hero-inner">
+        <p class="eyebrow is-lima is-light">DISEÑADO POR TI. IMPRESO POR NOSOTROS.</p>
+        <h1 class="display-title">Dale forma a<br><span class="italic-accent">lo imposible.</span></h1>
+        <p class="home-hero-text">Figuras, objetos y regalos únicos fabricados con impresión 3D de alta calidad.</p>
+        <div class="home-hero-actions">
+          <a class="btn btn-lima" href="simulador.html">Crea tu figura <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light" href="tienda.html">Explora la tienda <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <p class="home-hero-index"><span>01</span> PRODUCCIÓN LOCAL / Y BAJO PEDIDO</p>
+    </section>
+
+    <!-- ========== 2.2 FRANJA LIMA (marquesina infinita) ========== -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>HECHO A MEDIDA • IMPRESIÓN RESPONSABLE • DISEÑO SIN LÍMITES&nbsp;</span>
+        <span aria-hidden="true">HECHO A MEDIDA • IMPRESIÓN RESPONSABLE • DISEÑO SIN LÍMITES&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ========== 2.3 LOS FAVORITOS ========== -->
+    <section class="featured-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">LOS FAVORITOS</p>
+            <h2 class="section-title">Piezas que ya están<br>dando que hablar.</h2>
+          </div>
+          <a class="arrow-link" href="tienda.html">Ver todos los productos <span aria-hidden="true">→</span></a>
+        </div>
+        <!-- Las tarjetas las genera el JS desde PRODUCTS (featured: true) -->
+        <div class="featured-grid reveal" id="featured-products"></div>
+      </div>
+    </section>
+
+    <!-- ========== 2.4 BLOQUE "CRÉALO" (dos mitades) ========== -->
+    <section class="create-block">
+      <!-- Mitad izquierda: composición 3D animada con CSS -->
+      <div class="create-visual">
+        <div class="shape-circle"></div>
+        <div class="shape-cube shape-cube-large"></div>
+        <div class="shape-cube shape-cube-small"></div>
+        <div class="shape-sphere"></div>
+        <span class="create-visual-label">360°</span>
+      </div>
+
+      <!-- Mitad derecha: texto sobre lima -->
+      <div class="create-content">
+        <p class="eyebrow">TU IDEA EMPIEZA AQUÍ</p>
+        <h2 class="section-title">No lo encuentres.<br><span class="italic-accent is-purple">Créalo.</span></h2>
+        <p class="create-text">Elige la figura, el material, el color y el acabado. Nuestro simulador calcula tu pieza al instante.</p>
+        <a class="btn btn-dark" href="simulador.html">Abrir simulador 3D <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ========== 2.5 CINCO PASOS (resumen) ========== -->
+    <section class="steps-section section-pad">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">DEL ARCHIVO A TUS MANOS</p>
+            <h2 class="section-title">Cinco pasos.<br>Una pieza única.</h2>
+          </div>
+          <a class="arrow-link" href="como-se-hace.html">Descubre el proceso <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="steps-rule"></div>
+        <div class="steps-grid reveal">
+          <article class="step-summary">
+            <span class="step-num">01</span>
+            <h3>Elige modelo</h3>
+            <p>Elige tu idea en el simulador, escoge uno de la tienda o envíanos tu propuesta. Si no tienes modelo, te ayudamos a elegirlo.</p>
+          </article>
+          <article class="step-summary">
+            <span class="step-num">02</span>
+            <h3>Escoge material y acabado</h3>
+            <p>Selecciona el material (PLA, PETG, resina…), el color y el tamaño. Puedes usar el simulador para ver el precio al instante.</p>
+          </article>
+          <article class="step-summary">
+            <span class="step-num">03</span>
+            <h3>Revisamos tu diseño</h3>
+            <p>Comprobamos que el modelo se pueda imprimir bien y te avisamos si hay que ajustar alguna parte de tu pieza.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE COMÚN ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+          <p class="footer-tagline">Objetos con imaginación.<br>Fabricados capa a capa.</p>
+        </div>
+        <div class="footer-col">
+          <h3>EXPLORA</h3>
+          <ul>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="simulador.html">Simulador</a></li>
+            <li><a href="como-se-hace.html">Cómo se hace</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>AYUDA</h3>
+          <ul>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html">Envíos y devoluciones</a></li>
+            <li><a href="contacto.html">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IMAGINE&amp;PRINT</span>
+        <span>DISEÑADO E IMPRESO EN ESPAÑA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Único JS del proyecto (defer: se ejecuta con el DOM listo) -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

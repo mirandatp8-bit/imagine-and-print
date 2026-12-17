@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con IMAGINE&amp;PRINT: cuéntanos tu idea o adjunta tu archivo 3D (STL, OBJ, 3MF o ZIP) y te ayudamos a imprimirlo.">
+  <title>Contacto — IMAGINE&amp;PRINT</title>
+
+  <!-- Fuentes de Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500&amp;family=JetBrains+Mono:wght@400;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Único CSS del proyecto -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- ========== CABECERA COMÚN ========== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="simulador.html">Simulador 3D</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="como-se-hace.html">Cómo se hace</a>
+        <!-- Solo visible en móvil/tableta; en esta página es el enlace activo -->
+        <a class="nav-mobile-only is-active" href="contacto.html" aria-current="page">Contacto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+      </button>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-trigger" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="header-contact" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CARRITO LATERAL COMÚN ========== -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+      <div class="cart-header">
+        <div>
+          <p class="cart-eyebrow">TU SELECCIÓN</p>
+          <h2 class="cart-title">Carrito (<span id="cart-title-count">0</span>)</h2>
+        </div>
+        <button class="cart-close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-body">
+        <!-- Estado vacío -->
+        <div class="cart-empty" id="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <strong>Aún no hay nada aquí.</strong>
+          <p>Explora la tienda o crea tu propia figura.</p>
+        </div>
+        <!-- Lista de productos (la rellena el JS) -->
+        <div class="cart-items" id="cart-items"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total estimado</span>
+          <span class="cart-total-value" id="cart-total">0,00 €</span>
+        </div>
+        <button class="cart-checkout" id="cart-checkout" disabled>
+          Finalizar pedido <span aria-hidden="true">→</span>
+        </button>
+        <p class="cart-shipping-note">Envío calculado al finalizar</p>
+      </div>
+    </aside>
+  </div>
+
+  <main class="main-content">
+    <!-- ========== 4. CONTACTO (pantalla dividida) ========== -->
+    <section class="contact-layout">
+      <!-- ---------- IZQUIERDA: fondo morado ---------- -->
+      <div class="contact-info">
+        <p class="eyebrow is-lima is-light">HABLEMOS DE TU IDEA</p>
+        <h1 class="display-title">¿Qué<br>quieres<br><span class="italic-accent">imaginar?</span></h1>
+        <p class="contact-info-text">Cuéntanos qué tienes en mente. Si puedes imaginarlo, seguramente podamos imprimirlo.</p>
+
+        <div class="contact-data-rule"></div>
+
+        <div class="contact-data-grid">
+          <div>
+            <span class="contact-data-label">EMAIL</span>
+            <a class="contact-data-value" href="mailto:hola@imagineandprint.es">hola@imagineandprint.es</a>
+          </div>
+          <div>
+            <span class="contact-data-label">HORARIO</span>
+            <span class="contact-data-value">Lun — Vie / 09:00 — 18:00</span>
+          </div>
+          <div>
+            <span class="contact-data-label">TALLER</span>
+            <span class="contact-data-value">Madrid, España</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- DERECHA: formulario ---------- -->
+      <div class="contact-form-side">
+        <div class="contact-form-head">
+          <span class="contact-step">01</span>
+          <h2>Cuéntanos tu proyecto</h2>
+        </div>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cf-name">NOMBRE</label>
+              <input type="text" id="cf-name" name="nombre" placeholder="Tu nombre" required>
+              <span class="form-error" data-error-for="cf-name"></span>
+            </div>
+            <div class="form-field">
+              <label for="cf-email">EMAIL</label>
+              <input type="email" id="cf-email" name="email" placeholder="tu@email.com" required>
+              <span class="form-error" data-error-for="cf-email"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-subject">ASUNTO</label>
+            <input type="text" id="cf-subject" name="asunto" placeholder="¿En qué podemos ayudarte?" required>
+            <span class="form-error" data-error-for="cf-subject"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="cf-message">MENSAJE</label>
+            <textarea id="cf-message" name="mensaje" rows="5" placeholder="Háblanos de tu idea, medidas, acabados..." required></textarea>
+            <span class="form-error" data-error-for="cf-message"></span>
+          </div>
+
+          <!-- Subida de archivo con borde discontinuo -->
+          <div class="file-drop" id="file-drop">
+            <label for="cf-file" class="file-drop-label">Adjuntar archivo 3D</label>
+            <p>STL, OBJ, 3MF O ZIP — MÁXIMO 20 MB</p>
+            <input type="file" id="cf-file" name="archivo" accept=".stl,.obj,.3mf,.zip">
+            <span class="file-name" id="file-name"></span>
+            <span class="form-error" data-error-for="cf-file"></span>
+          </div>
+
+          <button class="btn btn-dark btn-full" type="submit">Enviar mensaje <span aria-hidden="true">→</span></button>
+
+          <!-- Confirmación (la muestra el JS, sin servidor real) -->
+          <p class="form-success" id="form-success" role="status" hidden>
+            ¡Mensaje enviado! Te responderemos en cuanto lo revisemos.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== PIE COMÚN ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+          <p class="footer-tagline">Objetos con imaginación.<br>Fabricados capa a capa.</p>
+        </div>
+        <div class="footer-col">
+          <h3>EXPLORA</h3>
+          <ul>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="simulador.html">Simulador</a></li>
+            <li><a href="como-se-hace.html">Cómo se hace</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>AYUDA</h3>
+          <ul>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html">Envíos y devoluciones</a></li>
+            <li><a href="contacto.html">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IMAGINE&amp;PRINT</span>
+        <span>DISEÑADO E IMPRESO EN ESPAÑA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Único JS del proyecto (defer: se ejecuta con el DOM listo) -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>

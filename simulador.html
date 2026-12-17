@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulador 3D de IMAGINE&amp;PRINT. Configura tu pieza, gira el modelo 360° y calcula el precio en tiempo real.">
+  <title>Simulador 3D — IMAGINE&amp;PRINT</title>
+  <!-- Tipografías de Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,500&amp;family=JetBrains+Mono:wght@400;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Hoja de estilos principal (única) -->
+  <link rel="stylesheet" href="css/main.css">
+  <!-- Import map: Three.js y addons se cargan desde CDN (no crea archivos nuevos) -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- ========== CABECERA COMÚN ========== -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+
+      <!-- Menú central (se convierte en hamburguesa en móvil) -->
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a class="is-active" href="simulador.html" aria-current="page">Simulador 3D</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="como-se-hace.html">Cómo se hace</a>
+        <!-- Solo visible en móvil/tableta (en escritorio el "Contacto" es el botón de la derecha) -->
+        <a class="nav-mobile-only" href="contacto.html">Contacto</a>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+      </button>
+
+      <div class="header-actions">
+        <button class="cart-trigger" id="cart-trigger" aria-label="Abrir carrito">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <a class="header-contact" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== CARRITO LATERAL COMÚN ========== -->
+  <div class="cart-overlay" id="cart-overlay" aria-hidden="true">
+    <aside class="cart-panel" role="dialog" aria-modal="true" aria-label="Carrito">
+      <div class="cart-header">
+        <div>
+          <p class="cart-eyebrow">TU SELECCIÓN</p>
+          <h2 class="cart-title">Carrito (<span id="cart-title-count">0</span>)</h2>
+        </div>
+        <button class="cart-close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="cart-body">
+        <!-- Estado vacío -->
+        <div class="cart-empty" id="cart-empty">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+          <strong>Aún no hay nada aquí.</strong>
+          <p>Explora la tienda o crea tu propia figura.</p>
+        </div>
+        <!-- Lista de productos (la rellena el JS) -->
+        <div class="cart-items" id="cart-items"></div>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span class="cart-total-label">Total estimado</span>
+          <span class="cart-total-value" id="cart-total">0,00 €</span>
+        </div>
+        <button class="cart-checkout" id="cart-checkout" disabled>
+          Finalizar pedido <span aria-hidden="true">→</span>
+        </button>
+        <p class="cart-shipping-note">Envío calculado al finalizar</p>
+      </div>
+    </aside>
+  </div>
+
+  <main class="main-content sim-page">
+    <div class="container">
+      <!-- Cabecera de la página -->
+      <div class="sim-head reveal">
+        <div>
+          <p class="eyebrow">SIMULADOR DE FIGURAS 3D</p>
+          <h1 class="sim-title">Hazla tuya.</h1>
+        </div>
+        <p class="sim-head-text">Configura tu pieza y descubre el precio en tiempo real.</p>
+      </div>
+
+      <!-- Layout principal: visor 3D + panel -->
+      <div class="sim-layout" id="simulador-3d">
+        <!-- ====== VISOR 3D (izquierda) ====== -->
+        <section class="sim-viewer" aria-label="Vista previa 3D">
+          <div class="sim-viewer-top">
+            <span class="sim-viewer-label">VISTA PREVIA</span>
+            <span class="sim-viewer-hint">ARRASTRA PARA GIRAR · SCROLL PARA ACERCAR</span>
+          </div>
+
+          <!-- Halo de color detrás del modelo (cambia con el color elegido) -->
+          <div class="sim-glow" id="sim-glow" aria-hidden="true"></div>
+
+          <!-- Lienzo donde Three.js dibuja el modelo 3D -->
+          <div class="sim-canvas-wrap" id="sim-canvas-wrap">
+            <canvas id="sim-canvas" aria-label="Modelo 3D interactivo: arrastra para girar y usa la rueda para acercar"></canvas>
+          </div>
+
+          <!-- Botones flotantes: reset, auto-rotación, wireframe -->
+          <div class="sim-viewer-actions">
+            <button class="sim-icon-btn" id="sim-reset-view" type="button" aria-label="Reiniciar vista" title="Reiniciar vista">⟲</button>
+            <button class="sim-icon-btn is-active" id="sim-toggle-rotate" type="button" aria-label="Activar o desactivar giro automático" aria-pressed="true" title="Giro automático">⟳</button>
+            <button class="sim-icon-btn" id="sim-toggle-wire" type="button" aria-label="Ver en modo malla" aria-pressed="false" title="Modo malla">▦</button>
+          </div>
+
+          <!-- Medidas (se actualizan con el tamaño) -->
+          <div class="sim-measures">
+            <div class="sim-measure">
+              <span class="sim-measure-line"></span>
+              <span class="sim-measure-value" id="sim-width">12,5 cm</span>
+            </div>
+            <div class="sim-measure sim-measure-right">
+              <span class="sim-measure-line"></span>
+              <span class="sim-measure-value" id="sim-height">18 cm</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ====== PANEL DE CONFIGURACIÓN (derecha) ====== -->
+        <section class="sim-panel" aria-label="Configura tu pieza">
+          <div class="sim-panel-head">
+            <h2 class="sim-panel-title">CONFIGURA TU PIEZA</h2>
+            <p class="sim-panel-step">01 — 08</p>
+          </div>
+
+          <!-- 01 MODELO -->
+          <div class="ctrl-block">
+            <label class="ctrl-label" for="sim-model"><span class="ctrl-num">01</span> MODELO</label>
+            <div class="sim-select-wrap">
+              <select class="sim-select" id="sim-model">
+                <option value="organic" selected>Figura orgánica</option>
+                <option value="vase">Jarrón ondulado</option>
+                <option value="sphere">Esfera</option>
+                <option value="cube">Cubo redondeado</option>
+                <option value="torus">Toroide</option>
+                <option value="knot">Nudo</option>
+                <option value="pyramid">Pirámide</option>
+                <option value="cylinder">Cilindro / Maceta</option>
+                <option value="custom">Subir mi archivo (STL)</option>
+              </select>
+              <span class="sim-select-arrow" aria-hidden="true">▾</span>
+            </div>
+            <!-- Carga de archivo STL (visible al elegir "Subir mi archivo") -->
+            <div class="sim-upload" id="sim-upload-wrap" hidden>
+              <label class="sim-upload-btn" for="sim-stl-input">Seleccionar archivo .STL</label>
+              <input type="file" id="sim-stl-input" accept=".stl" hidden>
+              <p class="sim-upload-name" id="sim-stl-name">Ningún archivo seleccionado</p>
+            </div>
+          </div>
+
+          <!-- 02 MATERIAL -->
+          <div class="ctrl-block">
+            <p class="ctrl-label"><span class="ctrl-num">02</span> MATERIAL</p>
+            <div class="material-cards" id="material-cards">
+              <button type="button" class="material-card is-active" data-material="PLA" aria-pressed="true">
+                <span class="material-name">PLA</span>
+                <span class="material-desc">Ligero y sostenible</span>
+              </button>
+              <button type="button" class="material-card" data-material="PETG" aria-pressed="false">
+                <span class="material-name">PETG</span>
+                <span class="material-desc">Fuerte y resistente</span>
+              </button>
+              <button type="button" class="material-card" data-material="Resina" aria-pressed="false">
+                <span class="material-name">Resina</span>
+                <span class="material-desc">Máximo detalle</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 03 COLOR -->
+          <div class="ctrl-block">
+            <p class="ctrl-label"><span class="ctrl-num">03</span> COLOR</p>
+            <div class="color-swatches" id="color-swatches">
+              <button type="button" class="color-swatch" data-color="#161616" style="background:#161616" aria-label="Negro" aria-pressed="false"></button>
+              <button type="button" class="color-swatch" data-color="#F4F3EF" style="background:#F4F3EF" aria-label="Crema" aria-pressed="false"></button>
+              <button type="button" class="color-swatch" data-color="#D7FF3F" style="background:#D7FF3F" aria-label="Lima" aria-pressed="false"></button>
+              <button type="button" class="color-swatch is-active" data-color="#8B5CF6" style="background:#8B5CF6" aria-label="Morado" aria-pressed="true"></button>
+              <button type="button" class="color-swatch" data-color="#FF7A59" style="background:#FF7A59" aria-label="Coral" aria-pressed="false"></button>
+              <button type="button" class="color-swatch" data-color="#3B82F6" style="background:#3B82F6" aria-label="Azul" aria-pressed="false"></button>
+              <button type="button" class="color-swatch" data-color="#FF9F1C" style="background:#FF9F1C" aria-label="Naranja" aria-pressed="false"></button>
+              <button type="button" class="color-swatch" data-color="#2E7D4F" style="background:#2E7D4F" aria-label="Verde" aria-pressed="false"></button>
+            </div>
+          </div>
+
+          <!-- 04 TAMAÑO -->
+          <div class="ctrl-block">
+            <div class="ctrl-label ctrl-label-row">
+              <span><span class="ctrl-num">04</span> TAMAÑO</span>
+              <span class="ctrl-value" id="size-value">18 cm</span>
+            </div>
+            <input type="range" class="sim-range" id="sim-size" min="5" max="30" value="18" step="1" aria-label="Tamaño de la pieza en centímetros">
+            <div class="range-scale"><span>5 cm</span><span>30 cm</span></div>
+          </div>
+
+          <!-- 05 CALIDAD DE IMPRESIÓN -->
+          <div class="ctrl-block">
+            <p class="ctrl-label"><span class="ctrl-num">05</span> CALIDAD DE IMPRESIÓN</p>
+            <div class="segmented" id="quality-group">
+              <button type="button" class="segmented-btn" data-quality="rapida" aria-pressed="false">Rápida</button>
+              <button type="button" class="segmented-btn is-active" data-quality="estandar" aria-pressed="true">Estándar</button>
+              <button type="button" class="segmented-btn" data-quality="detalle" aria-pressed="false">Detalle</button>
+            </div>
+          </div>
+
+          <!-- 06 RELLENO -->
+          <div class="ctrl-block">
+            <div class="ctrl-label ctrl-label-row">
+              <span><span class="ctrl-num">06</span> RELLENO</span>
+              <span class="ctrl-value" id="infill-value">20%</span>
+            </div>
+            <input type="range" class="sim-range" id="sim-infill" min="10" max="100" value="20" step="5" aria-label="Porcentaje de relleno de la pieza">
+            <div class="range-scale"><span>Ligero</span><span>Resistente</span></div>
+          </div>
+
+          <!-- 07 ACABADO -->
+          <div class="ctrl-block">
+            <p class="ctrl-label"><span class="ctrl-num">07</span> ACABADO</p>
+            <div class="segmented" id="finish-group">
+              <button type="button" class="segmented-btn is-active" data-finish="mate" aria-pressed="true">Mate</button>
+              <button type="button" class="segmented-btn" data-finish="brillo" aria-pressed="false">Brillo</button>
+              <button type="button" class="segmented-btn" data-finish="metalizado" aria-pressed="false">Metalizado</button>
+            </div>
+          </div>
+
+          <!-- 08 EXTRAS -->
+          <div class="ctrl-block">
+            <p class="ctrl-label"><span class="ctrl-num">08</span> EXTRAS</p>
+            <div class="extras-list">
+              <label class="extra-item">
+                <input type="checkbox" id="extra-base" value="base">
+                <span>Añadir peana/base</span>
+              </label>
+              <label class="extra-item">
+                <input type="checkbox" id="extra-paint" value="paint">
+                <span>Pintado a mano</span>
+              </label>
+              <label class="extra-item">
+                <input type="checkbox" id="extra-text" value="text">
+                <span>Texto personalizado grabado</span>
+              </label>
+              <input type="text" class="extra-text-input" id="extra-text-value" placeholder="Escribe el texto a grabar" maxlength="24" hidden>
+            </div>
+          </div>
+
+          <!-- Precio y botón añadir al carrito -->
+          <div class="sim-panel-footer">
+            <div class="sim-price-row">
+              <div>
+                <p class="sim-price-label">PRECIO ESTIMADO</p>
+                <p class="sim-price" id="sim-price">24,40 €</p>
+              </div>
+              <button type="button" class="btn btn-dark sim-add-btn" id="sim-add-cart">
+                Añadir al carrito
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-left:6px;">
+                  <path d="M6 8V6a6 6 0 1 1 12 0v2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M3 8h18l-1 13H4L3 8Z" stroke="currentColor" stroke-width="1.6"/>
+                </svg>
+              </button>
+            </div>
+            <p class="sim-disclaimer">Precio final sujeto a la revisión del archivo 3D.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== PIE COMÚN ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="logo" href="index.html">IMAGINE<span class="amp">&amp;</span>PRINT</a>
+          <p class="footer-tagline">Objetos con imaginación.<br>Fabricados capa a capa.</p>
+        </div>
+        <div class="footer-col">
+          <h3>EXPLORA</h3>
+          <ul>
+            <li><a href="tienda.html">Tienda</a></li>
+            <li><a href="simulador.html">Simulador</a></li>
+            <li><a href="como-se-hace.html">Cómo se hace</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>AYUDA</h3>
+          <ul>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="contacto.html">Envíos y devoluciones</a></li>
+            <li><a href="contacto.html">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 IMAGINE&amp;PRINT</span>
+        <span>DISEÑADO E IMPRESO EN ESPAÑA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS principal (único). El código del simulador se ejecuta solo si existe #simulador-3d -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
