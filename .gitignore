@@ -1,6 +1,29 @@
-# Archivos del sistema operativo y de editores (no forman parte del proyecto)
-Thumbs.db
-Desktop.ini
-.vscode/
-.idea/
+# ============================================================
+# .gitignore — archivos que Git NO debe versionar
+# Cada línea indica qué se ignora y por qué.
+# ============================================================
+
+# --- Archivos del sistema operativo ---
+.DS_Store        # macOS: metadatos que crea Finder en cada carpeta
+Thumbs.db        # Windows: base de datos de miniaturas de imágenes
+desktop.ini      # Windows: configuración de presentación de carpetas
+
+# --- Dependencias del proyecto ---
+# Este proyecto no usa dependencias (solo HTML/CSS/JS propios),
+# pero la carpeta se ignora por si algún día se instala algo.
+node_modules/
+
+# --- Registros (logs) de herramientas o servidores locales ---
 *.log
+
+# --- Archivos de entorno (pueden contener secretos: nunca subirlos) ---
+.env
+.env.*
+
+# --- Archivos temporales de editores de texto ---
+*.swp            # Vim: archivo de intercambio temporal
+*~               # Copias de seguridad de varios editores
+
+# --- Configuración local del editor VS Code ---
+# Se ignora toda la carpeta: la configuración de cada persona es local.
+.vscode/

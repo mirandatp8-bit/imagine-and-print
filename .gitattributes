@@ -1,6 +1,30 @@
-# Finales de línea: LF en el repositorio (Windows y Linux ven lo mismo)
+# ============================================================
+# .gitattributes — cómo trata Git cada tipo de archivo
+# Cada línea indica el tipo de archivo y el tratamiento.
+# ============================================================
+
+# Normaliza los finales de línea a LF en todo el repositorio:
+# en Windows, Mac y Linux el código se ve igual y sin ruido en los diffs.
 * text=auto eol=lf
 
-# Las imágenes son binarias: Git no debe modificarlas
+# --- Archivos de texto del proyecto (se guardan con finales LF) ---
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+
+# --- Imágenes: binarias, Git no debe modificarlas ni contar líneas ---
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+
+# --- Documentos PDF: binarios ---
+*.pdf binary
+
+# --- Archivos 3D (modelos para imprimir): binarios ---
+*.stl binary
+*.obj binary
+*.3mf binary
