@@ -393,8 +393,9 @@ function initMobileMenu() {
     });
   });
 
+  // Al volver a escritorio (>992px, el breakpoint del menú) se cierra el menú móvil
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 980) {
+    if (window.innerWidth > 992) {
       nav.classList.remove("is-open");
       toggle.classList.remove("is-open");
       toggle.setAttribute("aria-expanded", "false");
