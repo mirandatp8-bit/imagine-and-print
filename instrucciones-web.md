@@ -7,12 +7,12 @@ Eres un desarrollador web. Vas a crear la web de **IMAGINE&PRINT**, una tienda d
 ## 0. REGLAS OBLIGATORIAS (léelas antes de empezar)
 
 1. **Respeta la estructura de carpetas y archivos que ya existe.** Antes de escribir nada, revisa el proyecto y hazme una lista de las carpetas y archivos que hay. Trabaja SOLO con esos archivos.
-2. **NO crees archivos CSS ni JS nuevos.** Todo el CSS va en el archivo CSS que ya existe y todo el JavaScript en el archivo JS que ya existe. Si hay varios, usa los que ya existen según su nombre. Nada de crear `simulador.js`, `tienda.css`, etc.
+2. **NO crees archivos CSS ni JS nuevos.** Todo el CSS va en el archivo CSS que ya existe y todo el JavaScript en el archivo JS que ya existe. Si hay varios, usa los que ya existen según su nombre. Nada de crear `simulador.js`, `tienda.css`, etc. **Excepción:** sí debes crear los archivos de documentación y de Git que pide la rúbrica del apartado 9 (`.gitignore`, `.gitattributes`, `README.md`, `PLAN.md`, `AGENTS.md`, agentes y skills).
 3. Si falta algún archivo HTML para alguna página, **pregúntame antes de crearlo**. No cambies los nombres ni muevas archivos o carpetas.
 4. **No borres** este archivo de instrucciones.
 5. Se permite cargar librerías desde un CDN con una etiqueta `<script>` o `import` (por ejemplo, Three.js para el simulador), porque eso no crea archivos nuevos en el proyecto.
 6. **Imágenes:** busca en las carpetas de imágenes del proyecto. Si hay una imagen cuyo nombre encaje con un producto o sección, úsala. Si no hay, pon un hueco (placeholder) con un fondo de color y un comentario en el HTML diciendo qué imagen va ahí. No inventes rutas de imágenes que no existen.
-7. **Trabaja página por página** en este orden: estilos comunes (cabecera, pie, carrito) → Inicio → Tienda → Simulador 3D → Cómo se hace → Contacto. Al terminar cada página, explícame brevemente lo que has hecho antes de seguir.
+7. **Trabaja página por página** en este orden: preparación de Git y archivos de la rúbrica (apartado 9) → estilos comunes (cabecera, pie, carrito) → Inicio → Tienda → Simulador 3D → Cómo se hace → Contacto. Al terminar cada página, explícame brevemente lo que has hecho antes de seguir.
 8. Código limpio, bien indentado y con **comentarios en español** que expliquen cada sección (estoy aprendiendo).
 9. La web tiene que ser **responsive** (verse bien en móvil, tablet y ordenador).
 
@@ -282,12 +282,80 @@ Pantalla dividida en dos (en móvil, una encima de otra):
 
 ---
 
-## 8. COMPROBACIÓN FINAL
+## 8. RESPONSIVE A DETALLE
+
+El proyecto se va a evaluar revisando con detalle el responsive, así que cuida especialmente estos puntos:
+- Puntos de corte (breakpoints) mínimos: **1200px**, **992px**, **768px** y **480px**. Diseña pensando primero en móvil (mobile first) o, si ya hay CSS hecho, sigue el enfoque que ya tenga.
+- Ningún elemento puede provocar **scroll horizontal** en móvil (cuidado con la palabra "SHOP", la franja de la marquesina y las formas 3D).
+- Los títulos enormes se escalan con `clamp()` para que no se corten ni se salgan de la pantalla.
+- Las cuadrículas de productos pasan de 4 a 2 y luego a 1 columna. Los bloques divididos (Créalo, Simulador, Contacto) se apilan uno encima del otro.
+- El menú pasa a hamburguesa, y el carrito ocupa el 100% del ancho en móvil.
+- Los botones y los enlaces tienen un área táctil de **al menos 44 × 44 px** en móvil.
+- Las imágenes usan `max-width: 100%` y `object-fit: cover` para no deformarse.
+- Los formularios y los controles del simulador se pueden usar con el dedo sin problemas. En móvil, el visor 3D va arriba y el panel de opciones debajo.
+- Las tablas o filas de filtros que no quepan se pueden desplazar horizontalmente dentro de su caja, sin mover la página.
+
+---
+
+## 9. RÚBRICA DE EVALUACIÓN (obligatoria)
+
+El proyecto se va a corregir con esta rúbrica, así que **tienes que cumplir todos los puntos**. Esto va **antes** de empezar a programar las páginas, y luego se mantiene actualizado durante todo el trabajo.
+
+### 9.1 GIT (5 puntos): trabajar el proyecto con Git usando `.gitignore` y `.gitattributes`
+1. Comprueba si el proyecto ya es un repositorio Git. Si no lo es, ejecuta `git init`.
+2. Crea un archivo **`.gitignore`** en la raíz con comentarios en español que expliquen cada línea. Que incluya, como mínimo: archivos del sistema (`.DS_Store`, `Thumbs.db`, `desktop.ini`), carpetas de dependencias (`node_modules/`), registros (`*.log`), archivos de entorno (`.env`) y archivos temporales del editor (`*.swp`, `.vscode/` salvo que haya configuración que convenga compartir).
+3. Crea un archivo **`.gitattributes`** en la raíz con comentarios que normalice los saltos de línea (`* text=auto eol=lf`), marque como texto `*.html`, `*.css`, `*.js` y `*.md`, y marque como binarios las imágenes (`*.png`, `*.jpg`, `*.jpeg`, `*.webp`, `*.gif`, `*.ico`), los PDF y los archivos 3D (`*.stl`, `*.obj`, `*.3mf`).
+4. Haz un **commit** al terminar cada fase (preparación, componentes comunes, cada página, revisión final), con mensajes claros en español. Ejemplo: `feat: añade página de la tienda con filtros por categoría`. Usa prefijos como `feat:`, `fix:`, `style:` y `docs:`.
+5. **No hagas `git push`** ni conectes repositorios remotos sin preguntarme.
+
+### 9.2 PLAN (4 puntos): un archivo Markdown que guarde todo el historial del proyecto
+Crea **`PLAN.md`** en la raíz con:
+- **Objetivo** del proyecto y resumen de lo que hay que construir.
+- **Plan por fases**, con una lista de tareas marcables (`- [ ]` / `- [x]`) para cada fase y página.
+- **Historial / bitácora**: cada vez que termines una fase, añade una entrada con la fecha, lo que se ha hecho, los archivos modificados, las decisiones que se han tomado (por ejemplo, la fórmula del precio o los productos elegidos), los problemas encontrados y cómo se han resuelto.
+- Ve actualizándolo **durante todo el proyecto**, no solo al final. Tiene que quedar como el diario completo del trabajo.
+
+### 9.3 AGENTS (3 puntos): archivos Markdown con la definición de los agentes que han trabajado en el proyecto
+1. Crea **`AGENTS.md`** en la raíz con las reglas generales del proyecto para cualquier agente de IA: descripción del proyecto, estructura de carpetas, tecnologías, normas (no crear CSS/JS nuevos, comentarios en español, responsive…) y la lista de agentes con un enlace a cada uno.
+2. Crea un archivo Markdown por cada agente en la carpeta de agentes de OpenCode (`.opencode/agent/`, o la que indique la documentación de tu versión de OpenCode), con su cabecera de configuración (descripción y modo `subagent`) y, debajo, su rol, sus responsabilidades, los archivos que puede tocar y las reglas que debe seguir. Como mínimo:
+   - **`maquetador.md`** – estructura HTML semántica y estilos CSS de las páginas.
+   - **`simulador-3d.md`** – especialista en Three.js, encargado del visor 3D, las opciones y el cálculo del precio.
+   - **`interactividad.md`** – JavaScript del carrito, los filtros, el formulario y las animaciones.
+   - **`revisor.md`** – revisa el responsive, la accesibilidad, los enlaces y la calidad del código, sin modificar archivos.
+3. En `PLAN.md`, indica qué agente ha trabajado en cada fase.
+
+### 9.4 SKILLS (2 puntos): archivos Markdown con la definición de los ajustes que se tienen que hacer en el proyecto
+Crea skills en la carpeta de skills de OpenCode (`.opencode/skill/<nombre>/SKILL.md`, o la que indique la documentación de tu versión), cada una con su cabecera (`name` y `description`) y, debajo, instrucciones paso a paso y una lista de comprobación. Como mínimo:
+- **`responsive`** – breakpoints, reglas y lista de comprobación del apartado 8.
+- **`sistema-diseno`** – colores, tipografías, eyebrows, botones y tarjetas del apartado 1, para que cualquier cambio respete el diseño.
+- **`estilo-codigo`** – normas de código: indentación, nombres de clases, comentarios en español y la regla de no crear CSS/JS nuevos.
+- **`accesibilidad`** – textos alternativos en imágenes, contraste, `aria-label` en los botones con icono, foco visible y navegación con teclado.
+- **`git-commits`** – cómo y cuándo hacer commits y el formato de los mensajes.
+
+### 9.5 ARCHIVO README: un archivo Markdown con la documentación del proyecto
+Crea **`README.md`** en la raíz, bien formateado (títulos, listas, tablas y bloques de código), con:
+1. **Título y descripción** del proyecto IMAGINE&PRINT.
+2. **Capturas de pantalla:** deja preparados los huecos con su texto alternativo, por ejemplo `![Página de inicio](ruta/a/la/captura.png)`, y avísame de que tengo que añadir las capturas.
+3. **Funcionalidades** principales: simulador 3D con giro de 360° y todas sus opciones, tienda con filtros, carrito con localStorage, formulario con validación y diseño responsive.
+4. **Tecnologías** usadas (HTML5, CSS3, JavaScript, Three.js por CDN, Google Fonts).
+5. **Estructura de carpetas y archivos**, en un árbol dentro de un bloque de código, explicando para qué sirve cada archivo.
+6. **Cómo abrir o ejecutar el proyecto**, paso a paso (por ejemplo, con la extensión Live Server de VS Code, porque Three.js con `import` necesita un servidor local).
+7. **Páginas** de la web y una breve descripción de cada una.
+8. **Sistema de diseño:** tabla de colores con sus códigos y las tipografías.
+9. **Cálculo del precio del simulador**, explicado de forma sencilla.
+10. **Uso de IA en el proyecto:** que se ha hecho con OpenCode y enlaces a `PLAN.md`, `AGENTS.md` y las skills.
+11. **Autoría** (deja un hueco para mi nombre) y año 2026.
+
+---
+
+## 10. COMPROBACIÓN FINAL
 
 Cuando termines todo:
-1. Revisa que **no hayas creado ningún archivo CSS ni JS nuevo**.
-2. Revisa que todos los enlaces del menú, los botones y el pie de página lleven a la página correcta.
-3. Comprueba que el carrito funcione en todas las páginas y que se mantenga al cambiar de página.
-4. Comprueba que el simulador gire 360°, haga zoom y que todas las opciones cambien el modelo y el precio.
-5. Revisa la versión móvil de cada página.
-6. Dame un resumen de lo que has hecho, en qué archivo está cada cosa y qué imágenes faltan por añadir.
+1. Revisa que **no hayas creado ningún archivo CSS ni JS nuevo** (los archivos de documentación y de Git del apartado 9 sí son obligatorios).
+2. Revisa que estén todos los archivos de la rúbrica: `.gitignore`, `.gitattributes`, `PLAN.md` (con el historial completo), `AGENTS.md`, los archivos de agentes, las skills y `README.md`. Confirma también que hay commits hechos.
+3. Recorre la lista de comprobación de la skill `responsive` página por página.
+4. Revisa que todos los enlaces del menú, los botones y el pie de página lleven a la página correcta.
+5. Comprueba que el carrito funcione en todas las páginas y que se mantenga al cambiar de página.
+6. Comprueba que el simulador gire 360°, haga zoom y que todas las opciones cambien el modelo y el precio.
+7. Revisa la versión móvil de cada página.
+8. Haz el último commit, actualiza `PLAN.md` y dame un resumen de lo que has hecho, en qué archivo está cada cosa y qué imágenes faltan por añadir.
